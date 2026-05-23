@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aikumby – Centro de Altas Capacidades y Creatividad</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue:       #5A9FCA;
+    --blue-deep:  #3A7FAA;
+    --blue-light: #7AAFD4;
+    --blue-pale:  #EBF4FB;
+    --orange:     #F0814A;
+    --green:      #5BBD8B;
+    --yellow:     #F5C842;
+    --purple:     #9B73C8;
+    --teal:       #3ABCB4;
+    --dark:       #1E2D3A;
+    --body:       #4A5A68;
+    --muted:      #8A9AAA;
+    --white:      #FFFFFF;
+    --off-white:  #F7FAFB;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Montserrat', sans-serif; color: var(--dark); background: var(--white); line-height: 1.7; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(58, 127, 170, 0.97);
+    backdrop-filter: blur(12px);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-size: 20px; font-weight: 800; color: var(--white); letter-spacing: -0.5px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-squares {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 22px; height: 22px;
+  }
+  .logo-squares span { border-radius: 2px; display: block; }
+  .nav-cta {
+    background: var(--orange); color: var(--white); padding: 10px 22px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+    text-decoration: none; border-radius: 4px; transition: background 0.25s, transform 0.2s;
+  }
+  .nav-cta:hover { background: #D4683A; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #3A7FAA 0%, #5A9FCA 40%, #7AAFD4 70%, #5A95BD 100%);
+    display: flex; align-items: center; padding: 120px 40px 80px;
+    position: relative; overflow: hidden;
+  }
+  /* Colorful floating squares */
+  .hero-sq { position: absolute; border-radius: 4px; opacity: 0.35; }
+  .sq1  { width:30px;height:30px;background:var(--orange);  top:12%;  left:8%;   transform:rotate(20deg); }
+  .sq2  { width:18px;height:18px;background:var(--green);   top:20%;  left:18%;  transform:rotate(-10deg); }
+  .sq3  { width:24px;height:24px;background:var(--yellow);  top:35%;  left:5%;   transform:rotate(35deg); }
+  .sq4  { width:40px;height:40px;background:var(--purple);  top:60%;  left:10%;  transform:rotate(-20deg); }
+  .sq5  { width:16px;height:16px;background:var(--teal);    top:75%;  left:20%;  transform:rotate(15deg); }
+  .sq6  { width:28px;height:28px;background:var(--orange);  top:10%;  right:10%; transform:rotate(-30deg); }
+  .sq7  { width:20px;height:20px;background:var(--green);   top:30%;  right:6%;  transform:rotate(25deg); }
+  .sq8  { width:36px;height:36px;background:var(--yellow);  top:55%;  right:14%; transform:rotate(-15deg); }
+  .sq9  { width:22px;height:22px;background:var(--purple);  top:70%;  right:8%;  transform:rotate(40deg); }
+  .sq10 { width:14px;height:14px;background:var(--teal);    top:85%;  right:20%; transform:rotate(-5deg); }
+  .sq11 { width:26px;height:26px;background:var(--orange);  top:45%;  left:50%;  transform:rotate(12deg); }
+  .sq12 { width:18px;height:18px;background:var(--green);   top:80%;  left:40%;  transform:rotate(-28deg); }
+
+  .hero-inner { max-width: 820px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+  .hero-label {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 24px;
+    background: rgba(255,255,255,0.15); padding: 6px 20px; border-radius: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 5vw, 52px); font-weight: 800;
+    color: var(--white); line-height: 1.15; margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: normal; background: var(--orange); padding: 0 6px; border-radius: 4px; }
+  .hero p {
+    font-size: 17px; color: rgba(255,255,255,0.85); max-width: 580px;
+    margin: 0 auto 40px; line-height: 1.75; font-weight: 300;
+  }
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: var(--white); padding: 16px 36px;
+    font-size: 15px; font-weight: 700; text-decoration: none; border-radius: 4px;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-wa:hover { background: #1aaa52; transform: translateY(-2px); }
+  .btn-wa svg { width: 22px; height: 22px; fill: var(--white); }
+  .hero-colors {
+    display: flex; justify-content: center; gap: 10px; margin-top: 52px; flex-wrap: wrap;
+  }
+  .color-pill {
+    padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.5px; text-transform: uppercase; color: var(--white);
+  }
+
+  /* SECTION BASE */
+  section { padding: 80px 40px; }
+  .container { max-width: 820px; margin: 0 auto; }
+  .section-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--blue-deep); margin-bottom: 14px;
+  }
+  h2 {
+    font-size: clamp(26px, 4vw, 38px); font-weight: 800;
+    line-height: 1.2; margin-bottom: 20px;
+  }
+
+  /* SEÑALES */
+  .senales { background: var(--off-white); }
+  .senales h2 { color: var(--dark); }
+  .senales-intro { font-size: 17px; color: var(--body); margin-bottom: 40px; max-width: 680px; font-weight: 300; }
+  .senales-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+  }
+  .senal-card {
+    background: var(--white); border-radius: 8px; padding: 28px 22px;
+    border-top: 4px solid; box-shadow: 0 2px 12px rgba(58,127,170,0.08);
+  }
+  .senal-card:nth-child(1) { border-color: var(--orange); }
+  .senal-card:nth-child(2) { border-color: var(--green); }
+  .senal-card:nth-child(3) { border-color: var(--purple); }
+  .senal-card:nth-child(4) { border-color: var(--teal); }
+  .senal-card:nth-child(5) { border-color: var(--yellow); }
+  .senal-card:nth-child(6) { border-color: var(--blue); }
+  .senal-card h4 { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+  .senal-card p { font-size: 14px; color: var(--body); line-height: 1.65; font-weight: 300; }
+
+  /* SERVICIOS */
+  .servicios { background: var(--white); }
+  .servicios h2 { color: var(--dark); }
+  .servicios-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 36px;
+  }
+  .servicio {
+    border-radius: 10px; padding: 32px 26px; position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .servicio:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(58,127,170,0.15); }
+  .servicio-bg { position: absolute; inset: 0; opacity: 0.08; }
+  .s1 .servicio-bg { background: var(--orange); }
+  .s2 .servicio-bg { background: var(--green); }
+  .s3 .servicio-bg { background: var(--purple); }
+  .s4 .servicio-bg { background: var(--teal); }
+  .servicio-content { position: relative; z-index: 2; }
+  .servicio-dot { width: 12px; height: 12px; border-radius: 50%; margin-bottom: 18px; }
+  .s1 .servicio-dot { background: var(--orange); }
+  .s2 .servicio-dot { background: var(--green); }
+  .s3 .servicio-dot { background: var(--purple); }
+  .s4 .servicio-dot { background: var(--teal); }
+  .servicio h3 { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 12px; }
+  .servicio p { font-size: 14px; color: var(--body); line-height: 1.65; font-weight: 300; }
+  .servicio-border-l { border: 2px solid; }
+  .s1 { border-color: rgba(240,129,74,0.25); }
+  .s2 { border-color: rgba(91,189,139,0.25); }
+  .s3 { border-color: rgba(155,115,200,0.25); }
+  .s4 { border-color: rgba(58,188,180,0.25); }
+
+  /* STATS */
+  .stats-band {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 100%);
+    padding: 60px 40px;
+  }
+  .stats-inner {
+    max-width: 820px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px;
+    text-align: center;
+  }
+  .stat-n { font-size: 42px; font-weight: 800; color: var(--white); line-height: 1; }
+  .stat-l { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 8px; letter-spacing: 0.5px; }
+
+  /* METODOLOGIA */
+  .metodologia { background: var(--off-white); }
+  .metodologia h2 { color: var(--dark); }
+  .steps { display: flex; flex-direction: column; gap: 0; margin-top: 36px; }
+  .step {
+    display: flex; gap: 28px; align-items: flex-start; padding: 28px 0;
+    border-bottom: 1px solid rgba(58,127,170,0.1);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; color: var(--white);
+  }
+  .step:nth-child(1) .step-num { background: var(--orange); }
+  .step:nth-child(2) .step-num { background: var(--green); }
+  .step:nth-child(3) .step-num { background: var(--purple); }
+  .step:nth-child(4) .step-num { background: var(--teal); }
+  .step-content h4 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .step-content p { font-size: 14px; color: var(--body); line-height: 1.65; font-weight: 300; }
+
+  /* CTA */
+  .cta-final {
+    background: linear-gradient(145deg, #3A7FAA 0%, #5A9FCA 100%);
+    padding: 90px 40px; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-sq { position: absolute; border-radius: 4px; opacity: 0.2; }
+  .csq1 { width:50px;height:50px;background:#fff;top:10%;left:5%;transform:rotate(20deg); }
+  .csq2 { width:30px;height:30px;background:#fff;bottom:15%;right:8%;transform:rotate(-25deg); }
+  .csq3 { width:20px;height:20px;background:#fff;top:60%;left:15%;transform:rotate(10deg); }
+  .cta-final .container { position: relative; z-index: 2; }
+  .cta-final .section-label { color: rgba(255,255,255,0.8); }
+  .cta-final h2 { color: var(--white); max-width: 580px; margin: 0 auto 16px; }
+  .cta-final p { font-size: 17px; color: rgba(255,255,255,0.8); max-width: 520px; margin: 0 auto 36px; font-weight: 300; }
+  .btn-wa-lg {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #25D366; color: var(--white); padding: 18px 44px;
+    font-size: 16px; font-weight: 700; text-decoration: none; border-radius: 4px;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-wa-lg:hover { background: #1aaa52; transform: translateY(-2px); }
+  .btn-wa-lg svg { width: 24px; height: 24px; fill: var(--white); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); padding: 36px 40px; text-align: center;
+  }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.8; }
+  footer a { color: var(--blue-light); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 12px 20px; }
+    section { padding: 60px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .stats-band { padding: 50px 20px; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .step { flex-direction: column; gap: 16px; }
+    .step-num { width: 44px; height: 44px; font-size: 16px; }
+    .cta-final { padding: 70px 20px; }
+    footer { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-squares">
+      <span style="background:#F0814A"></span>
+      <span style="background:#5BBD8B"></span>
+      <span style="background:#9B73C8"></span>
+      <span style="background:#3ABCB4"></span>
+    </div>
+    Aikumby
+  </div>
+  <a href="https://wa.me/595971128129" class="nav-cta" target="_blank" rel="noopener">Consultar</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-sq sq1"></div><div class="hero-sq sq2"></div>
+  <div class="hero-sq sq3"></div><div class="hero-sq sq4"></div>
+  <div class="hero-sq sq5"></div><div class="hero-sq sq6"></div>
+  <div class="hero-sq sq7"></div><div class="hero-sq sq8"></div>
+  <div class="hero-sq sq9"></div><div class="hero-sq sq10"></div>
+  <div class="hero-sq sq11"></div><div class="hero-sq sq12"></div>
+  <div class="hero-inner">
+    <div class="hero-label">Altas Capacidades y Creatividad · Asunción</div>
+    <h1>Tu hijo tiene talentos que todavía no saben <em>que existen</em></h1>
+    <p>Identificamos el potencial de cada nino y lo desarrollamos con metodologías especializadas. Para familias que quieren mas que el sistema educativo estándar.</p>
+    <a href="https://wa.me/595971128129" class="btn-wa" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Consultar por WhatsApp
+    </a>
+    <div class="hero-colors">
+      <span class="color-pill" style="background:var(--orange)">Identificación</span>
+      <span class="color-pill" style="background:var(--green)">Desarrollo</span>
+      <span class="color-pill" style="background:var(--purple)">Creatividad</span>
+      <span class="color-pill" style="background:var(--teal)">Talento</span>
+    </div>
+  </div>
+</section>
+
+<!-- SEÑALES -->
+<section class="senales">
+  <div class="container">
+    <div class="section-label">Señales que no deberías ignorar</div>
+    <h2>¿Reconocés a tu hijo aquí?</h2>
+    <p class="senales-intro">Los ninos con altas capacidades no siempre destacan como esperamos. A veces se aburren, no encajan, o parecen "difíciles". La diferencia está en cómo los acompanamos.</p>
+    <div class="senales-grid">
+      <div class="senal-card">
+        <h4>Se aburre en clase</h4>
+        <p>Termina rápido las tareas, no tolera la repetición y pierde el interés con facilidad. No es falta de atención.</p>
+      </div>
+      <div class="senal-card">
+        <h4>Hace preguntas inusuales</h4>
+        <p>Pregunta cosas que otros ninos de su edad no preguntan. Su curiosidad desborda lo que el aula puede responder.</p>
+      </div>
+      <div class="senal-card">
+        <h4>Le cuesta relacionarse</h4>
+        <p>No conecta fácilmente con sus pares porque piensa y procesa diferente. Prefiere adultos o ninos mayores.</p>
+      </div>
+      <div class="senal-card">
+        <h4>Perfeccionismo o frustración</h4>
+        <p>Se frustra cuando algo no sale como lo imagina. Tiene estándares altos que su edad todavía no puede alcanzar.</p>
+      </div>
+      <div class="senal-card">
+        <h4>Intensidad emocional</h4>
+        <p>Siente las cosas con mucha profundidad, a veces mas de lo que puede manejar solo.</p>
+      </div>
+      <div class="senal-card">
+        <h4>Intereses muy específicos</h4>
+        <p>Tiene pasiones profundas por temas concretos que desarrolla con una dedicación llamativa para su edad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios">
+  <div class="container">
+    <div class="section-label">Lo que hacemos</div>
+    <h2>Programas para identificar y desarrollar talentos</h2>
+    <div class="servicios-grid">
+      <div class="servicio s1 servicio-border-l">
+        <div class="servicio-bg"></div>
+        <div class="servicio-content">
+          <div class="servicio-dot"></div>
+          <h3>Evaluación de Altas Capacidades</h3>
+          <p>Identificamos si tu hijo tiene altas capacidades con evaluaciones especializadas. El primer paso para saber con qué estamos trabajando.</p>
+        </div>
+      </div>
+      <div class="servicio s2 servicio-border-l">
+        <div class="servicio-bg"></div>
+        <div class="servicio-content">
+          <div class="servicio-dot"></div>
+          <h3>Desarrollo de Talentos</h3>
+          <p>Programas personalizados para que cada nino desarrolle sus capacidades al máximo, sin los límites del currículo estándar.</p>
+        </div>
+      </div>
+      <div class="servicio s3 servicio-border-l">
+        <div class="servicio-bg"></div>
+        <div class="servicio-content">
+          <div class="servicio-dot"></div>
+          <h3>Creatividad y Pensamiento Lateral</h3>
+          <p>Talleres y programas para estimular el pensamiento divergente, la resolución de problemas y la expresión creativa.</p>
+        </div>
+      </div>
+      <div class="servicio s4 servicio-border-l">
+        <div class="servicio-bg"></div>
+        <div class="servicio-content">
+          <div class="servicio-dot"></div>
+          <h3>Orientación a Familias</h3>
+          <p>Acompanamiento a padres para entender, comunicarse y apoyar a un hijo con altas capacidades en el hogar y en la escuela.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div><div class="stat-n">2-3%</div><div class="stat-l">Ninos con altas capacidades sin identificar</div></div>
+    <div><div class="stat-n">100%</div><div class="stat-l">Evaluaciones personalizadas</div></div>
+    <div><div class="stat-n">Online</div><div class="stat-l">y presencial en Asunción</div></div>
+    <div><div class="stat-n">Multi</div><div class="stat-l">Disciplinar: psicología, pedagogía, creatividad</div></div>
+  </div>
+</div>
+
+<!-- METODOLOGIA -->
+<section class="metodologia">
+  <div class="container">
+    <div class="section-label">Cómo trabajamos</div>
+    <h2>Un proceso claro de cuatro pasos</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Primera consulta y escucha</h4>
+          <p>Nos reunimos con la familia para entender la situación, las inquietudes y lo que han observado. Sin etiquetas previas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Evaluación especializada</h4>
+          <p>Aplicamos las evaluaciones necesarias para identificar el perfil de capacidades, intereses y estilo de aprendizaje del nino.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Plan de desarrollo personalizado</h4>
+          <p>Diseñamos un plan de trabajo específico para ese nino, con actividades, materiales y objetivos adaptados a sus capacidades.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Seguimiento continuo</h4>
+          <p>Acompanamos el proceso con sesiones de seguimiento y ajustamos el plan según la evolución del nino y las necesidades de la familia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="cta-sq csq1"></div>
+  <div class="cta-sq csq2"></div>
+  <div class="cta-sq csq3"></div>
+  <div class="container">
+    <div class="section-label">Primer paso</div>
+    <h2>Empezar es tan simple como escribirnos</h2>
+    <p>Contanos brevemente qué observaste en tu hijo y coordinamos una primera conversación sin compromiso.</p>
+    <a href="https://wa.me/595971128129" class="btn-wa-lg" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Consultar por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Aikumby – Centro de Altas Capacidades y Creatividad · Asunción, Paraguay<br>
+  <a href="https://wa.me/595971128129">+595 971 128 129</a></p>
+</footer>
+
+</body>
+</html>
